@@ -1,0 +1,123 @@
+---
+title: "Assignment 2: Matrix Inverse and Cache"
+author: "Chris B Harding"
+date: "March, 27 2026"
+format:
+  pdf:
+     code-overflow: wrap
+editor: visual
+---
+
+---
+format:
+  pdf:
+    include-in-header:
+      text: |
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
+---
+
+```         
+```
+
+## Assignment 2
+
+'This assignment will be graded via peer assessment. During the evaluation phase, you must evaluate and grade the submissions of at least 4 of your classmates. If you do not complete at least 4 evaluations, your own assignment grade will be reduced by 20%.'\[Johns Hopkins\]
+
+Note, I used AI for this assignment, and I am not comfortable connecting my engineering computer to Git Hub. Hope I am not decreased for submitting a nice Quarto document, which was emphasized at at the start.
+
+## Professor's Example Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r Assigmnet 2}
+# 
+# In this example we introduce the <<- operator which can be used to assign a value to an object in an environment that is different from the current environment. Below are two functions that are used to create a special object that stores a numeric vector and cache's its mean.
+# 
+# The first function, makeVector creates a special "vector", which is really a list containing a function to
+# 
+# set the value of the vector
+# 
+# get the value of the vector
+# 
+# set the value of the mean
+# 
+# get the value of the mean
+
+makeVector <- function(x = numeric()) {
+        m <- NULL
+        set <- function(y) {
+                x <<- y
+                m <<- NULL
+        }
+         get <- function() x
+         setmean <- function(mean) m <<- mean
+         getmean <- function() m
+         list(set = set, get = get,
+              setmean = setmean,
+              getmean = getmean)
+}
+ sv <- makeVector(10.1)
+```
+
+You can add options to executable code like this
+
+```{r Assignment 2}
+
+# 'The following function calculates the mean of the special "vector" created with the above function. However, it first checks to see if the mean has already been calculated. If so, it gets the mean from the cache and skips the computation. Otherwise, it calculates the mean of the data and sets the value of the mean in the cache via the setmean function.'
+
+cachemean <- function(x, ...) {
+         m <- x$getmean()
+         if(!is.null(m)) {
+                 message("getting cached data")
+                 return(m)
+         }
+         data <- x$get()
+         m <- mean(data, ...)
+         x$setmean(m)
+         m
+}         
+y <- cachemean(sv)
+```
+
+```{r Assignment 2 Final}
+# Matrix inversion is usually a costly computation and there may be some benefit to caching the inverse of a matrix rather than compute it repeatedly (there are also alternatives to matrix inversion that we will not discuss here). Your assignment is to write a pair of functions that cache the inverse of a matrix. Write the following functions: makeCacheMatrix: This function creates a special "matrix" object that can cache its inverse. cacheSolve: This function computes the inverse of the special "matrix" returned by makeCacheMatrix above. If the inverse has already been calculated (and the matrix has not changed), then the cachesolve should retrieve the inverse from the cache. Computing the inverse of a square matrix can be done with the solve function in R. For example, if X is a square invertible matrix, then solve(X) returns its inverse.
+makeCacheMatrix <- function(x = matrix()) {
+        inv <- NULL
+
+        set <- function(y) {
+                x <<- y
+                inv <<- NULL
+        }
+
+        get <- function() x
+
+        setinverse <- function(inverse) inv <<- inverse
+
+        getinverse <- function() inv
+
+        list(set = set,
+             get = get,
+             setinverse = setinverse,
+             getinverse = getinverse)
+}
+
+x <- matrix(c(1, 2, 3,
+              0, 1, 4,
+              5, 6, 0), nrow = 3, byrow = TRUE)
+y <- makeCacheMatrix(x)
+
+cacheSolve <- function(x, ...) {
+        inv <- x$getinverse()
+        if(!is.null(inv)) {
+                message("getting cached inverse")
+                return(inv)
+        }
+        data <- x$get()
+        inv <- solve(data, ...)
+        x$setinverse(inv)
+        inv
+}
+
+cacheSolve(y)
+```

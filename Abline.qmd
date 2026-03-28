@@ -1,0 +1,97 @@
+---
+title: "MathBookProblems"
+author: "Chris Harding"
+format: pdf
+editor: visual
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+library(tidyverse)
+library(ggplot2)
+
+fit <- lapply(split(mtcars, mtcars$cyl), function(df) {
+  lm(mpg ~ wt + hp, data = df)
+})
+
+
+# fit[["6"]] is the model for cyl == 6
+# fit <- lm(mpg ~ disp, data = mtcars)
+# lmcoef <- coef(fit)  # (Intercept), disp
+
+
+# #fit <- lm(mpg ~ disp, data = mtcars)
+# lmcoef <- coef(fit)  # (Intercept), disp
+
+fit_disp <- lapply(split(mtcars, mtcars$cyl), function(df) {
+  lm(mpg ~ disp, data = df)
+})
+
+coef_mat <- do.call(rbind, lapply(names(fit_disp), function(k) {
+  cbind(cyl = k, t(coef(fit_disp[[k]])))
+})) |> as.data.frame()
+
+coef_mat <- coef_mat |>
+  transform(
+    cyl = as.factor(cyl),
+    `(Intercept)` = as.numeric(`(Intercept)`),
+    disp = as.numeric(disp)
+  )
+
+# pick the first group's line
+g0 <- coef_mat[1, "(Intercept)"]
+g1 <- coef_mat[1, "disp"]
+
+b0 <- coef_mat[2, "(Intercept)"]
+b1 <- coef_mat[2, "disp"]
+
+r0 <- coef_mat[3, "(Intercept)"]
+r1 <- coef_mat[3, "disp"]
+
+combI <- c(g0, b0, r0)
+combd <- c(g1, b1, r1)
+
+view(coef_mat)
+
+Color <- c("green", "blue", "red")
+p <- ggplot(mtcars, aes(x = disp, y = mpg)) +
+  geom_abline(intercept = combI, slope = combd, color = Color, linewidth = 1) +
+  geom_point(aes(shape = factor(gear), color = factor(gear)), size = 4)
+  
+  
+
+
+#q <- p + geom_text(aes(label = factor(gear))) 
+
+
+p
+```
+
+You can add options to executable code like this
+
+```{r}
+library(tidyverse)
+library(ggplot2)
+
+#list_mtcars <- lapply(mtcars, FUN = lm(mpg ~ disp, data = mtcars))
+
+fit <- lm(mpg ~ disp, data = mtcars)
+lmcoef <- coef(fit)  # (Intercept), disp
+
+p <- ggplot(mtcars, aes(x = disp, y = mpg)) +
+  geom_point(aes(shape = factor(gear), color = factor(gear)), size = 4) +geom_abline(intercept = lmcoef[1], slope = lmcoef[2])
+
+q <- p + geom_text(aes(label = factor(gear)))
+
+
+q
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).

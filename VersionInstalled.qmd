@@ -1,0 +1,24 @@
+---
+title: "Version Installed"
+author: "Chris Harding"
+format: pdf
+editor: visual
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r version}
+
+installed = installed.packages()
+available = available.packages()
+ia = merge(installed, available, by = 'Package') [c("Package", "Version.x", "Version.y")]
+updates = ia[as.character(ia$Version.x), as.character(ia$version.y), ]
+View(updates)
+updates
+```

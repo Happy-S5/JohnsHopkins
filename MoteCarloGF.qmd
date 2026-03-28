@@ -1,0 +1,191 @@
+---
+title: "Monte Carlo COLA Simulator (Rebuilt)"
+author: "Chris Harding"
+format:
+  html:
+    toc: true
+    code-fold: false
+execute:
+  echo: true
+  warning: true
+  message: false
+params:
+  n_sims: "200000"
+  cola_mean: 0.035
+  cola_sd: 0.010
+  alloc_cv: 0.05
+  exclude_group: "C"
+  seed_included: 1
+  seed_excluded: 2
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r Chy's code'}
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(plotly)
+library(purrr)
+library(scales)
+
+# ----------------------------
+# Inputs (YOUR NEW NUMBERS)
+# ----------------------------
+groups <- tibble::tibble(
+  group  = c("A", "B", "C"),
+  n      = c(1259, 2360, 14),
+  base   = c(25000000, 2000000, 1000000),
+  w_cola = c(1.6, 1.4, 1.8)   # bigger -> less COLA (inverse weighting)
+)
+
+# ----------------------------
+# Helpers: robust param parsing
+# ----------------------------
+as_pos_int <- function(x, nm = deparse(substitute(x))) {
+  out <- as.integer(gsub(",", "", as.character(x)))
+  if (is.na(out) || out <= 0) stop("`", nm, "` must be a positive integer. Got: ", x)
+  out
+}
+
+validate_groups <- function(groups) {
+  if (!inherits(groups, "data.frame")) {
+    stop("`groups` must be a tibble/data.frame. Got: ", paste(class(groups), collapse = ", "))
+  }
+  req <- c("group","n","base","w_cola")
+  miss <- setdiff(req, names(groups))
+  if (length(miss) > 0) stop("`groups` missing columns: ", paste(miss, collapse = ", "))
+  if (nrow(groups) < 2) stop("Need at least 2 groups.")
+  groups
+}
+
+# ----------------------------
+# Core deterministic toy model (single draw)
+# Mirrors your PDF style output:
+# cola_per_emp, cola_group, new_base, score
+# ----------------------------
+toy_model_once <- function(groups, overall_cola_rate = 0.035) {
+  groups <- validate_groups(groups) %>%
+    mutate(
+      eff = 1 / w_cola,                  # inverse weighting
+      score = eff / sum(eff),            # "score" like your PDF, simple normalized eff
+      total_pool = sum(base) * overall_cola_rate,
+      share = (base * eff) / sum(base * eff),  # allocate pool by base*eff (matches earlier logic)
+      cola_group = total_pool * share,
+      cola_per_emp = cola_group / n,
+      new_base = base + cola_group
+    ) %>%
+    select(group, n, base, w_cola, cola_per_emp, cola_group, new_base, score)
+  groups
+}
+
+# ----------------------------
+# Monte Carlo simulator (draw-level)
+# Returns wide draws for 3D plots + summaries
+# ----------------------------
+simulate_cola_draws <- function(groups,
+                                n_sims = 200000,
+                                cola_mean = 0.035,
+                                cola_sd   = 0.010,
+                                alloc_cv  = 0.05,
+                                seed = 1) {
+
+  groups <- validate_groups(groups)
+
+  n_sims <- as_pos_int(n_sims, "n_sims")
+  n_groups <- nrow(groups)
+
+  set.seed(seed)
+
+  # overall COLA rate (truncate at 0)
+  r <- pmax(rnorm(n_sims, mean = cola_mean, sd = cola_sd), 0)
+
+  # allocation noise: lognormal mean 1, approx CV = alloc_cv
+  sigma <- sqrt(log(1 + alloc_cv^2))
+  mu    <- -0.5 * sigma^2
+
+  mult <- matrix(
+    rlnorm(n_sims * n_groups, meanlog = mu, sdlog = sigma),
+    nrow = n_sims, ncol = n_groups, byrow = TRUE
+  )
+
+  g <- groups %>% mutate(eff = 1 / w_cola)
+
+  base_vec <- g$base
+  eff_vec  <- g$eff
+  n_vec    <- g$n
+
+  # score_ij = base_j * eff_j * mult_ij
+  score <- sweep(mult, 2, base_vec * eff_vec, `*`)
+  share <- score / rowSums(score)
+
+  total_cola <- sum(base_vec) * r
+  cola_dollars <- share * total_cola
+
+  cola_rate <- sweep(cola_dollars, 2, base_vec, `/`)
+  per_emp   <- sweep(cola_dollars, 2, n_vec, `/`)
+
+  tibble(sim = 1:n_sims, total_cola = total_cola) %>%
+    bind_cols(as_tibble(share)       %>% setNames(paste0("share_", g$group))) %>%
+    bind_cols(as_tibble(cola_rate)   %>% setNames(paste0("rate_",  g$group))) %>%
+    bind_cols(as_tibble(per_emp)     %>% setNames(paste0("per_emp_", g$group)))
+}
+
+summarize_draws <- function(draws, groups) {
+  # summarize rate_*, per_emp_*
+  qs <- c(.05, .50, .95)
+
+  sum_vec <- function(x) {
+    tibble(
+      mean = mean(x),
+      p05  = unname(quantile(x, qs[1])),
+      p50  = unname(quantile(x, qs[2])),
+      p95  = unname(quantile(x, qs[3]))
+    )
+  }
+
+  tibble(group = groups$group) %>%
+    mutate(
+      cola_rate = map(group, ~ sum_vec(draws[[paste0("rate_", .x)]])),
+      per_emp   = map(group, ~ sum_vec(draws[[paste0("per_emp_", .x)]]))
+    ) %>%
+    unnest(c(cola_rate, per_emp), names_sep = "_") %>%
+    rename(
+      cola_rate_mean = cola_rate_mean,
+      cola_rate_p05  = cola_rate_p05,
+      cola_rate_p50  = cola_rate_p50,
+      cola_rate_p95  = cola_rate_p95,
+      per_emp_mean   = per_emp_mean,
+      per_emp_p05    = per_emp_p05,
+      per_emp_p50    = per_emp_p50,
+      per_emp_p95    = per_emp_p95
+    )
+}
+
+# ----------------------------
+# Read params (safe)
+# ----------------------------
+n_sims <- as_pos_int(params$n_sims, "params$n_sims")
+cola_mean <- as.numeric(params$cola_mean)
+cola_sd   <- as.numeric(params$cola_sd)
+alloc_cv  <- as.numeric(params$alloc_cv)
+exclude_group <- as.character(params$exclude_group)
+
+seed_included <- as_pos_int(params$seed_included, "params$seed_included")
+seed_excluded <- as_pos_int(params$seed_excluded, "params$seed_excluded")
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).

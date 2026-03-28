@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.35">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Chris Harding">
+
+<title>Assignment 2. R Programming</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Assignment 1.Project1_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Assignment 1.Project1_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Assignment 1.Project1_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Assignment 1.Project1_files/libs/quarto-html/popper.min.js"></script>
+<script src="Assignment 1.Project1_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Assignment 1.Project1_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Assignment 1.Project1_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Assignment 1.Project1_files/libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Assignment 1.Project1_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Assignment 1.Project1_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Assignment 1.Project1_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Assignment 2. R Programming</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Chris Harding </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="r-programming-from-coursera" class="level1">
+<h1>R Programming From Coursera</h1>
+<p>Write three functions for the assignment 2 requirements.</p>
+<section id="assignment-1-quiz-part-1" class="level2">
+<h2 class="anchored" data-anchor-id="assignment-1-quiz-part-1">Assignment 1: Quiz; Part 1</h2>
+<p>‘Write a function named ’pollutantmean’ that calculates the mean of a pollutant (sulfate or nitrate) across a specified list of monitors. The function ‘pollutantmean’ takes three arguments: ‘directory’, ‘pollutant’, and ‘id’. Given a vector monitor ID numbers, ‘pollutantmean’ reads that monitors’ particulate matter data from the directory specified in the ‘directory’ argument and returns the mean of the pollutant across all of the monitors, ignoring any missing values coded as NA. A prototype of the function is as follows:’</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a> path <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"C:</span><span class="sc">\\</span><span class="st">Users</span><span class="sc">\\</span><span class="st">miram</span><span class="sc">\\</span><span class="st">OneDrive</span><span class="sc">\\</span><span class="st">Data</span><span class="sc">\\</span><span class="st">Johns Hopkins</span><span class="sc">\\</span><span class="st">Week 2</span><span class="sc">\\</span><span class="st">Assignment 1</span><span class="sc">\\</span><span class="st">rprog_data_specdata</span><span class="sc">\\</span><span class="st">specdata</span><span class="sc">\\</span><span class="st">%03d.csv"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">332</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a> path   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  [1] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\001.csv"
+  [2] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\002.csv"
+  [3] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\003.csv"
+  [4] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\004.csv"
+  [5] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\005.csv"
+  [6] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\006.csv"
+  [7] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\007.csv"
+  [8] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\008.csv"
+  [9] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\009.csv"
+ [10] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\010.csv"
+ [11] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\011.csv"
+ [12] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\012.csv"
+ [13] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\013.csv"
+ [14] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\014.csv"
+ [15] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\015.csv"
+ [16] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\016.csv"
+ [17] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\017.csv"
+ [18] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\018.csv"
+ [19] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\019.csv"
+ [20] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\020.csv"
+ [21] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\021.csv"
+ [22] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\022.csv"
+ [23] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\023.csv"
+ [24] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\024.csv"
+ [25] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\025.csv"
+ [26] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\026.csv"
+ [27] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\027.csv"
+ [28] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\028.csv"
+ [29] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\029.csv"
+ [30] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\030.csv"
+ [31] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\031.csv"
+ [32] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\032.csv"
+ [33] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\033.csv"
+ [34] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\034.csv"
+ [35] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\035.csv"
+ [36] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\036.csv"
+ [37] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\037.csv"
+ [38] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\038.csv"
+ [39] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\039.csv"
+ [40] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\040.csv"
+ [41] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\041.csv"
+ [42] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\042.csv"
+ [43] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\043.csv"
+ [44] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\044.csv"
+ [45] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\045.csv"
+ [46] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\046.csv"
+ [47] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\047.csv"
+ [48] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\048.csv"
+ [49] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\049.csv"
+ [50] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\050.csv"
+ [51] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\051.csv"
+ [52] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\052.csv"
+ [53] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\053.csv"
+ [54] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\054.csv"
+ [55] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\055.csv"
+ [56] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\056.csv"
+ [57] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\057.csv"
+ [58] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\058.csv"
+ [59] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\059.csv"
+ [60] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\060.csv"
+ [61] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\061.csv"
+ [62] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\062.csv"
+ [63] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\063.csv"
+ [64] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\064.csv"
+ [65] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\065.csv"
+ [66] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\066.csv"
+ [67] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\067.csv"
+ [68] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\068.csv"
+ [69] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\069.csv"
+ [70] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\070.csv"
+ [71] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\071.csv"
+ [72] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\072.csv"
+ [73] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\073.csv"
+ [74] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\074.csv"
+ [75] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\075.csv"
+ [76] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\076.csv"
+ [77] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\077.csv"
+ [78] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\078.csv"
+ [79] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\079.csv"
+ [80] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\080.csv"
+ [81] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\081.csv"
+ [82] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\082.csv"
+ [83] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\083.csv"
+ [84] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\084.csv"
+ [85] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\085.csv"
+ [86] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\086.csv"
+ [87] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\087.csv"
+ [88] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\088.csv"
+ [89] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\089.csv"
+ [90] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\090.csv"
+ [91] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\091.csv"
+ [92] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\092.csv"
+ [93] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\093.csv"
+ [94] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\094.csv"
+ [95] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\095.csv"
+ [96] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\096.csv"
+ [97] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\097.csv"
+ [98] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\098.csv"
+ [99] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\099.csv"
+[100] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\100.csv"
+[101] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\101.csv"
+[102] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\102.csv"
+[103] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\103.csv"
+[104] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\104.csv"
+[105] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\105.csv"
+[106] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\106.csv"
+[107] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\107.csv"
+[108] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\108.csv"
+[109] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\109.csv"
+[110] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\110.csv"
+[111] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\111.csv"
+[112] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\112.csv"
+[113] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\113.csv"
+[114] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\114.csv"
+[115] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\115.csv"
+[116] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\116.csv"
+[117] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\117.csv"
+[118] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\118.csv"
+[119] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\119.csv"
+[120] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\120.csv"
+[121] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\121.csv"
+[122] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\122.csv"
+[123] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\123.csv"
+[124] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\124.csv"
+[125] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\125.csv"
+[126] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\126.csv"
+[127] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\127.csv"
+[128] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\128.csv"
+[129] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\129.csv"
+[130] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\130.csv"
+[131] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\131.csv"
+[132] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\132.csv"
+[133] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\133.csv"
+[134] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\134.csv"
+[135] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\135.csv"
+[136] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\136.csv"
+[137] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\137.csv"
+[138] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\138.csv"
+[139] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\139.csv"
+[140] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\140.csv"
+[141] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\141.csv"
+[142] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\142.csv"
+[143] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\143.csv"
+[144] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\144.csv"
+[145] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\145.csv"
+[146] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\146.csv"
+[147] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\147.csv"
+[148] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\148.csv"
+[149] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\149.csv"
+[150] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\150.csv"
+[151] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\151.csv"
+[152] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\152.csv"
+[153] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\153.csv"
+[154] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\154.csv"
+[155] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\155.csv"
+[156] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\156.csv"
+[157] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\157.csv"
+[158] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\158.csv"
+[159] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\159.csv"
+[160] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\160.csv"
+[161] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\161.csv"
+[162] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\162.csv"
+[163] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\163.csv"
+[164] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\164.csv"
+[165] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\165.csv"
+[166] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\166.csv"
+[167] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\167.csv"
+[168] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\168.csv"
+[169] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\169.csv"
+[170] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\170.csv"
+[171] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\171.csv"
+[172] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\172.csv"
+[173] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\173.csv"
+[174] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\174.csv"
+[175] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\175.csv"
+[176] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\176.csv"
+[177] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\177.csv"
+[178] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\178.csv"
+[179] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\179.csv"
+[180] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\180.csv"
+[181] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\181.csv"
+[182] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\182.csv"
+[183] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\183.csv"
+[184] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\184.csv"
+[185] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\185.csv"
+[186] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\186.csv"
+[187] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\187.csv"
+[188] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\188.csv"
+[189] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\189.csv"
+[190] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\190.csv"
+[191] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\191.csv"
+[192] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\192.csv"
+[193] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\193.csv"
+[194] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\194.csv"
+[195] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\195.csv"
+[196] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\196.csv"
+[197] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\197.csv"
+[198] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\198.csv"
+[199] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\199.csv"
+[200] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\200.csv"
+[201] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\201.csv"
+[202] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\202.csv"
+[203] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\203.csv"
+[204] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\204.csv"
+[205] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\205.csv"
+[206] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\206.csv"
+[207] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\207.csv"
+[208] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\208.csv"
+[209] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\209.csv"
+[210] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\210.csv"
+[211] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\211.csv"
+[212] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\212.csv"
+[213] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\213.csv"
+[214] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\214.csv"
+[215] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\215.csv"
+[216] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\216.csv"
+[217] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\217.csv"
+[218] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\218.csv"
+[219] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\219.csv"
+[220] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\220.csv"
+[221] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\221.csv"
+[222] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\222.csv"
+[223] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\223.csv"
+[224] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\224.csv"
+[225] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\225.csv"
+[226] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\226.csv"
+[227] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\227.csv"
+[228] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\228.csv"
+[229] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\229.csv"
+[230] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\230.csv"
+[231] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\231.csv"
+[232] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\232.csv"
+[233] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\233.csv"
+[234] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\234.csv"
+[235] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\235.csv"
+[236] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\236.csv"
+[237] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\237.csv"
+[238] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\238.csv"
+[239] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\239.csv"
+[240] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\240.csv"
+[241] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\241.csv"
+[242] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\242.csv"
+[243] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\243.csv"
+[244] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\244.csv"
+[245] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\245.csv"
+[246] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\246.csv"
+[247] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\247.csv"
+[248] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\248.csv"
+[249] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\249.csv"
+[250] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\250.csv"
+[251] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\251.csv"
+[252] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\252.csv"
+[253] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\253.csv"
+[254] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\254.csv"
+[255] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\255.csv"
+[256] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\256.csv"
+[257] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\257.csv"
+[258] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\258.csv"
+[259] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\259.csv"
+[260] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\260.csv"
+[261] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\261.csv"
+[262] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\262.csv"
+[263] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\263.csv"
+[264] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\264.csv"
+[265] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\265.csv"
+[266] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\266.csv"
+[267] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\267.csv"
+[268] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\268.csv"
+[269] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\269.csv"
+[270] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\270.csv"
+[271] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\271.csv"
+[272] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\272.csv"
+[273] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\273.csv"
+[274] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\274.csv"
+[275] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\275.csv"
+[276] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\276.csv"
+[277] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\277.csv"
+[278] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\278.csv"
+[279] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\279.csv"
+[280] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\280.csv"
+[281] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\281.csv"
+[282] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\282.csv"
+[283] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\283.csv"
+[284] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\284.csv"
+[285] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\285.csv"
+[286] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\286.csv"
+[287] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\287.csv"
+[288] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\288.csv"
+[289] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\289.csv"
+[290] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\290.csv"
+[291] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\291.csv"
+[292] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\292.csv"
+[293] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\293.csv"
+[294] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\294.csv"
+[295] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\295.csv"
+[296] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\296.csv"
+[297] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\297.csv"
+[298] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\298.csv"
+[299] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\299.csv"
+[300] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\300.csv"
+[301] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\301.csv"
+[302] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\302.csv"
+[303] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\303.csv"
+[304] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\304.csv"
+[305] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\305.csv"
+[306] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\306.csv"
+[307] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\307.csv"
+[308] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\308.csv"
+[309] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\309.csv"
+[310] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\310.csv"
+[311] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\311.csv"
+[312] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\312.csv"
+[313] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\313.csv"
+[314] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\314.csv"
+[315] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\315.csv"
+[316] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\316.csv"
+[317] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\317.csv"
+[318] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\318.csv"
+[319] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\319.csv"
+[320] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\320.csv"
+[321] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\321.csv"
+[322] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\322.csv"
+[323] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\323.csv"
+[324] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\324.csv"
+[325] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\325.csv"
+[326] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\326.csv"
+[327] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\327.csv"
+[328] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\328.csv"
+[329] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\329.csv"
+[330] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\330.csv"
+[331] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\331.csv"
+[332] "C:\\Users\\miram\\OneDrive\\Data\\Johns Hopkins\\Week 2\\Assignment 1\\rprog_data_specdata\\specdata\\332.csv"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (file <span class="cf">in</span> path) { </span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">file.exists</span>(file)) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(file)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a> <span class="fu">View</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>You can add options to executable code like this</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+</div>
+<p>The <code>echo: false</code> option disables the printing of code (only output is displayed).</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,14 @@
+
+War Theory: 
+
+Bennett, D. S. and Stam, A. C., III. (2009). The Behavioral Origins of War. : University of Michigan Press.
+
+Snyder, Jack L. From Voting to Violence: Democratization and Nationalist Conflict. W.W. Norton, 2000.
+
+R: 
+
+Bloomfield, V. A. (2018). Using R for Numerical Analysis in Science and Engineering. Taylor & Francis. https://bookshelf.vitalsource.com/books/9781315360492
+
+Soetaert, K., Cash, J., & Mazzia, F. (2012). Solving Differential Equations in R. Springer Nature. https://bookshelf.vitalsource.com/books/9783642280702
+
+Velten, K., Schmidt, D. M., & Kahlen, K. (2024). Mathematical Modeling and Simulation (2nd ed.). Wiley Global Research (STMS). https://bookshelf.vitalsource.com/books/9783527839407

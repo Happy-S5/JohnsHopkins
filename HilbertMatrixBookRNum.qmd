@@ -1,0 +1,29 @@
+---
+title: "R Numerical Methods"
+author: "Chris Harding"
+format: pdf
+editor: visual
+---
+
+# Inversion of a Hilbert Matrix
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+hilbert <- function(n) {i <- 1:n; 1/outer(i-1,i, "+")}
+h8 <- hilbert(8); h8
+sh8 <- solve(h8)
+round(sh8 %*% h8, 3)
+
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).

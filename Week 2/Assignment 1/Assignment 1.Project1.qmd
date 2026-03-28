@@ -1,0 +1,136 @@
+---
+title: "Assignment 2. R Programming"
+author: "Chris Harding"
+format: pdf
+editor: visual
+---
+
+# R Programming From Coursera
+
+Write three functions for the assignment 2 requirements. Used ChatGPT as a Tutor for Code Generation and Error Analysis. Most of the code was derived from me. \
+
+ChatGPT GPTs can be used as a tutor as well. I present code and ask it to grade, don't solve, and give a hint.
+
+## Assignment 1: Quiz; Part 1
+
+'Write a function named 'pollutantmean' that calculates the mean of a pollutant (sulfate or nitrate) across a specified list of monitors. The function 'pollutantmean' takes three arguments: 'directory', 'pollutant', and 'id'. Given a vector monitor ID numbers, 'pollutantmean' reads that monitors' particulate matter data from the directory specified in the 'directory' argument and returns the mean of the pollutant across all of the monitors, ignoring any missing values coded as NA. A prototype of the function is as follows:'
+
+files \<- sprintf("%s/%03d.csv", directory, id)
+
+\# dat_list \<- lapply(files, read.csv)
+
+\# dat \<- do.call(rbind, dat_list)
+
+```{r Part 1}
+pollutantmean <- function(directory, pollutant, id) {
+  files <- sprintf("%s/%03d.csv", directory, id)
+  dat_list <- lapply(files, read.csv)
+  dat <- do.call(rbind, dat_list)
+
+  mean(dat[[pollutant]], na.rm = TRUE)
+}
+
+
+pollutantmean(
+  directory = "C:/Users/miram/OneDrive/Data/Johns Hopkins/Week 2/Assignment 1/rprog_data_specdata/specdata",
+  pollutant = "nitrate",
+  id = 1:332
+)
+
+
+
+
+```
+
+## Assignment 1: Part 2
+
+'Write a function that reads a directory full of files and reports the number of completely observed cases in each data file. The function should return a data frame where the first column is the name of the file and the second column is the number of complete cases. A prototype of this function follows:'
+
+```{r part 2}
+
+RNGversion("3.5.1")  
+set.seed(42)
+ complete <- function(directory, id) {
+  files <- sprintf("%s/%03d.csv", directory, id)
+
+  nobs <- vapply(files, function(f) {
+    dat <- read.csv(f) #Looping and taking advantage of a function's recursive #ability.
+    sum(complete.cases(dat[, c("sulfate", "nitrate")]))
+  }, integer(1))
+
+    data.frame(row.names = id, ID = id, nobs = nobs)
+
+ }
+ 
+
+cc <- complete(directory, 332:1)
+use <- sample(332, 10)
+print(cc[use, "nobs"])
+
+```
+
+## Project 3
+
+'Write a function that takes a directory of data files and a threshold for complete cases and calculates the correlation between sulfate and nitrate for monitor locations where the number of completely observed cases (on all variables) is greater than the threshold. The function should return a vector of correlations for the monitors that meet the threshold requirement. If no monitors meet the threshold requirement, then the function should return a numeric vector of length 0. A prototype of this function follows.'
+
+```{r Part 2}
+
+# corr <- function(directory, threshold = 0, tol, ID = 1:332){
+# 
+#   files <- sprintf("%s/%03d.csv", directory, ID)
+#   dat_list <- lapply(files, read.csv)
+#   dat <- do.call(rbind, dat_list)
+#   
+#   cc <- data.frame(complete.cases(dat[, c("sulfate" > threshold, "nitrate" > threshold)]))
+#   
+#   #cc <- data.frame(cc)
+#   ccTrue <- cc[cc == TRUE]
+#   ccTrue <- data.frame(ccTrue)
+#   View(ccTrue)
+#   cor(ccTrue)
+#   summation <- sum(ccTrue)
+#   summation
+# }
+RNGversion("3.5.1")
+set.seed(197)
+corr <- function(directory, threshold, tol, ID){
+
+  files <- sprintf("%s/%03d.csv", directory, ID)
+  dat_list <- lapply(files, read.csv)
+  dat <- do.call(rbind, dat_list)
+
+    cc <- complete.cases(dat)
+    
+  cc <- data.frame(which(cc))
+  View(dat)
+  correlation <- rep(0, length(cc))
+  if (sum(cc,na.rm = TRUE) > threshold){
+    
+  
+      correlation <- cor(dat$sulfate, dat$nitrate, use= "complete.obs")
+      correlation <- data.frame(correlation)
+      #View(correlation)
+  }
+  return(correlation)  
+}
+   
+   
+  
+# 
+  # rowIndex <- which(cc)
+  # View(rowIndex)
+  #   
+  # 
+#directory = "C:/Users/miram/OneDrive/Data/Johns Hopkins/Week 2/Assignment 1/rprog_data_specdata/specdata"
+value <- corr(directory = "C:/Users/miram/OneDrive/Data/Johns Hopkins/Week 2/Assignment 1/rprog_data_specdata/specdata", threshold = 0, ID = c(279,285,291,297))
+# View(value)
+
+
+```
+
+\
+\
+
+References: \
+\
+1. Used ChatGPT as a Tutor for Code Generation and Error Analysis. Most code was derived from me.
